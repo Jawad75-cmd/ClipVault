@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Android 14+ connected-device FGS prerequisite; no Wi-Fi settings are changed. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application
+        android:allowBackup="false"
+        android:label="ClipVault"
+        android:icon="@drawable/clipvault_logo"
+        android:theme="@style/Theme.ClipVault"
+        android:usesCleartextTraffic="false"
+        android:supportsRtl="true">
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="portrait"
+            tools:replace="android:screenOrientation" />
+        <activity
+            android:name=".ui.MainActivity"
+            android:label="ClipVault"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="clipvault" android:host="pair" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <!-- User adds this tile to Quick Settings. No notification or background monitoring. -->
+        <service
+            android:name=".data.TrashCleanupJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name=".keyboard.QuickSaveTileService"
+            android:label="@string/quick_save_tile_label"
+            android:icon="@drawable/ic_quick_save_tile"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <!-- A one-tap, explicitly user-initiated clipboard capture; briefly becomes foreground. -->
+        <activity android:name=".capture.QuickCaptureActivity"
+            android:theme="@style/Theme.ClipVault.TransparentCapture"
+            android:taskAffinity="com.clipvault.android.quickcapture"
+            android:noHistory="true"
+            android:finishOnTaskLaunch="true"
+            android:exported="false"
+            android:excludeFromRecents="true" />
+        <!-- Compatibility for pending capture intents from before the package rename. -->
+        <activity-alias android:name=".keyboard.QuickCaptureActivity"
+            android:targetActivity=".capture.QuickCaptureActivity" android:exported="false" />
+        <!-- Android's selection action is provided by the source app, not by background clipboard access. -->
+        <activity android:name=".capture.SaveSelectedTextActivity"
+            android:theme="@style/Theme.ClipVault.Capture"
+            android:exported="false" android:excludeFromRecents="true"
+            android:label="Save to ClipVault" />
+        <!-- Preserve cached Process Text targets without adding a duplicate menu entry. -->
+        <activity-alias android:name=".keyboard.SaveSelectedTextActivity"
+            android:targetActivity=".capture.SaveSelectedTextActivity"
+            android:exported="true" android:label="Save to ClipVault">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <receiver android:name=".peer.PeerBootReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+        <service
+            android:name=".peer.PeerSyncForegroundService"
+            android:foregroundServiceType="connectedDevice"
+            android:exported="false" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

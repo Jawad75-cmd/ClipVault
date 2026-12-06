@@ -1,0 +1,32 @@
+# Local IDE state and generated output
+**/bin/
+**/obj/
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+**/.vs/
+*.user
+*.suo
+local.properties
+# Signing material and local credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+# Runtime data and diagnostics
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+*.dmp
+*.apk
+*.aab
