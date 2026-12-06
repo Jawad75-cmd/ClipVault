@@ -56,4 +56,4 @@ This repository contains application source and static assets. Clipboard databas
 
 ## Distribution
 
-This source upload does not include an installer or APK. Downloadable application releases will be published separately.
+Download the Windows installer, Android APK, and checksums from [Release 1.0](https://github.com/Jawad75-cmd/ClipVault/releases/tag/v1.0). The source folders do not contain installation packages or signing credentials.
