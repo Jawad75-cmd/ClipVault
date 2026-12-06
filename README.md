@@ -7,6 +7,24 @@ Clipboard history and direct device synchronization for Windows and Android.
 - Windows: version 1.0 (assembly 1.0.0.0).
 - Android: version 1.0 (versionCode 155).
 
+## Screenshots
+
+All screenshots use synthetic demo content. No personal clipboard data, real filenames, paired-device names, or pairing links are shown. Click an image to open it full-size.
+
+### Windows
+
+<table>
+<tr><th>Text</th><th>Pictures</th><th>Files</th></tr>
+<tr><td><a href="docs/screenshots/windows-text.png"><img src="docs/screenshots/windows-text.png" alt="ClipVault Windows text — demo data" width="280"></a></td><td><a href="docs/screenshots/windows-pictures.png"><img src="docs/screenshots/windows-pictures.png" alt="ClipVault Windows pictures — demo data" width="280"></a></td><td><a href="docs/screenshots/windows-files.png"><img src="docs/screenshots/windows-files.png" alt="ClipVault Windows files — demo data" width="280"></a></td></tr>
+</table>
+
+### Android
+
+<table>
+<tr><th>Text</th><th>Pictures</th><th>Files</th></tr>
+<tr><td><a href="docs/screenshots/android-text.png"><img src="docs/screenshots/android-text.png" alt="ClipVault Android text — demo data" width="220"></a></td><td><a href="docs/screenshots/android-pictures.png"><img src="docs/screenshots/android-pictures.png" alt="ClipVault Android pictures — demo data" width="220"></a></td><td><a href="docs/screenshots/android-files.png"><img src="docs/screenshots/android-files.png" alt="ClipVault Android files — demo data" width="220"></a></td></tr>
+</table>
+
 ## Source layout
 
 - `Windows/`: WPF application targeting .NET 10 for Windows.
